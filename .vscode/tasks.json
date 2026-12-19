@@ -1,0 +1,27 @@
+{
+    // описываем все задачи в этом файле, cortex debug будет дергать их для сборки и последующей отладки
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Bootloader",
+            "type": "shell",
+            "group": "build",
+            "command": "make BOOTLOADER source=boot",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Main",
+            "type": "shell",
+            "group": "build",
+            "command": "make MAIN ",// source=main
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean Main",
+            "type": "shell",
+            "group": "build",
+            "command": "make clean",
+            "problemMatcher": []
+        }
+    ]
+}

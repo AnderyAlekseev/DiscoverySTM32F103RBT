@@ -1,0 +1,41 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "STM32_Debug_(ST-Link)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceRoot}",//workspaceFolder
+            
+            // Путь к собранному .elf файлу (самый важный пункт!)
+            "executable": "${workspaceRoot}/build/nucleo103RB.elf",
+            
+            // Тип сервера: 'stlink' или 'openocd'
+            // "servertype": "stlink",
+            "servertype": "stlink",
+            "configFiles": [
+                "interface/stlink.cfg", // Или jlink.cfg
+                "target/stm32f1x.cfg"      // Файл цели под ваш камень
+            ],
+            "gdbTarget": "localhost:3333",
+            // Ваш микроконтроллер
+            "device": "STM32F103RB",
+            
+            // Путь к GDB из STM32CubeIDE (укажите ваш путь)
+            // "gdbkPath": "C:/ST/STM32CubeIDE_1.0.2/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346/tools/bin/arm-none-eabi-gdb.exe",
+            "gdbPath": "C:/Program Files (x86)/GNU Arm Embedded Toolchain/10 2021.10/bin/arm-none-eabi-gdb.exe",
+            
+            // SVD файл для красивой визуализации регистров (опционально)
+            // "svdFile": "${workspaceFolder}/STM32F103xx.svd",
+            "svdFile": "${workspaceFolder}/Drivers/STM32F103.svd",
+            // Задача, которая собирает проект перед отладкой
+            "preLaunchTask": "Build Main",
+            
+            // Остановиться в начале main
+            "runToMain": true,
+            "showDevDebugOutput": "raw",
+            // Интерфейс подключения (для ST-Link)
+            "interface": "swd"
+        }
+    ]
+}
